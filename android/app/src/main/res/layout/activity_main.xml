@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter" />
+
+    <!-- Top left: status and the NDI live/stop control. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#99000000"
+            android:fontFamily="monospace"
+            android:padding="8dp"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btn_ndi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/btn_about"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ⓘ About · NDI®"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/btn_autorestart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enable auto-restart"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Bottom: settings, each opens a menu. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="12dp"
+        android:background="#66000000"
+        android:orientation="horizontal"
+        android:padding="4dp">
+
+        <Button android:id="@+id/btn_res" style="@style/MenuButton" />
+        <Button android:id="@+id/btn_fps" style="@style/MenuButton" />
+        <Button android:id="@+id/btn_lens" style="@style/MenuButton" />
+        <Button android:id="@+id/btn_wb" style="@style/MenuButton" />
+        <Button android:id="@+id/btn_flip" style="@style/MenuButton" />
+        <Button android:id="@+id/btn_speed" style="@style/MenuButton" />
+        <Button android:id="@+id/btn_audio" style="@style/MenuButton" />
+        <Button android:id="@+id/btn_name" style="@style/MenuButton" android:text="Name ✎" android:textAllCaps="false" />
+    </LinearLayout>
+
+    <!-- Right edge, under the thumb: zoom presets, rocker and readout. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical">
+
+            <Button android:id="@+id/btn_zoom_5" style="@style/PresetButton" android:text="5×" />
+            <Button android:id="@+id/btn_zoom_2" style="@style/PresetButton" android:text="2×" />
+            <Button android:id="@+id/btn_zoom_1" style="@style/PresetButton" android:text="1×" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/zoom_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:background="#99000000"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp" />
+
+            <com.fundacionjd10.jd10cam.ZoomRocker
+                android:id="@+id/zoom_rocker"
+                android:layout_width="72dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
